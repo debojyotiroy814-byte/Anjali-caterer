@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Caterer | Premium Catering Services — Baguiati, Kolkata</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #e8750a;
+  --saffron-light: #f59332;
+  --saffron-pale: #fdf0e0;
+  --maroon: #7a1c1c;
+  --maroon-light: #a02929;
+  --cream: #fdf6ec;
+  --warm-white: #fffaf3;
+  --dark: #1a0f05;
+  --dark2: #2a1a08;
+  --text: #3a2510;
+  --muted: #8a6a4a;
+  --light-border: rgba(232,117,10,0.15);
+  --gold: #c8860a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 2px; }
+
+/* ── PRELOADER ── */
+#preloader {
+  position: fixed; inset: 0; z-index: 99999;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+#preloader.hide { opacity: 0; visibility: hidden; }
+.preloader-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; color: var(--saffron);
+  letter-spacing: 4px; font-weight: 700;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.preloader-line {
+  width: 0; height: 2px;
+  background: linear-gradient(to right, var(--saffron), var(--maroon));
+  animation: line-grow 1.8s ease forwards;
+}
+@keyframes line-grow {
+  to { width: 200px; }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 22px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(253,246,236,0.97);
+  backdrop-filter: blur(16px);
+  padding: 14px 5%;
+  border-bottom: 1px solid var(--light-border);
+  box-shadow: 0 4px 30px rgba(232,117,10,0.08);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none;
+}
+.nav-logo-emblem {
+  position: relative; width: 54px; height: 54px; flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(232,117,10,0.35));
+  transition: transform 0.3s;
+}
+.nav-logo:hover .nav-logo-emblem { transform: rotate(5deg) scale(1.05); }
+.nav-logo-emblem svg { width: 100%; height: 100%; }
+.nav-logo-text-wrap { display: flex; flex-direction: column; gap: 0px; }
+.nav-logo-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  line-height: 1; letter-spacing: 0.3px;
+}
+nav:not(.scrolled) .nav-logo-main { color: white; }
+nav.scrolled .nav-logo-main { color: var(--dark); }
+.nav-logo-main .ac { color: var(--saffron); font-style: italic; }
+.nav-logo-rule {
+  display: flex; align-items: center; gap: 5px; margin: 4px 0 3px;
+}
+.nav-logo-rule::before, .nav-logo-rule::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, var(--saffron), transparent);
+}
+.nav-logo-rule-dot { width: 4px; height: 4px; background: var(--saffron); border-radius: 50%; flex-shrink: 0; }
+.nav-logo-sub {
+  font-size: 0.48rem; letter-spacing: 4.5px; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif; font-weight: 400; text-align: center;
+}
+nav:not(.scrolled) .nav-logo-sub { color: rgba(253,246,236,0.45); }
+nav.scrolled .nav-logo-sub { color: var(--muted); }
+.nav-links { display: flex; gap: 34px; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 1.5px; font-weight: 400;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.3s; position: relative; padding-bottom: 2px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--saffron);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--saffron); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  padding: 11px 26px;
+  background: var(--saffron);
+  color: white; border-radius: 2px;
+  font-size: 0.72rem; letter-spacing: 1.5px; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(232,117,10,0.3);
+}
+.nav-cta:hover { background: var(--maroon); box-shadow: 0 4px 20px rgba(122,28,28,0.35); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+.hamburger span { width: 24px; height: 1.5px; background: var(--dark); display: block; transition: all 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 100px 5% 60px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    #1a0f05 0%,
+    #2d1a08 30%,
+    #3d2010 60%,
+    #1a0f05 100%);
+}
+/* Decorative pattern overlay */
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(232,117,10,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(122,28,28,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(232,117,10,0.08) 0%, transparent 35%);
+}
+/* Mandala-like decorative SVG bg */
+.hero-mandala {
+  position: absolute;
+  right: -5%; top: 50%; transform: translateY(-50%);
+  width: 55%; max-width: 680px;
+  opacity: 0.07;
+  animation: slow-spin 60s linear infinite;
+}
+@keyframes slow-spin { to { transform: translateY(-50%) rotate(360deg); } }
+.hero-food-cards {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  width: 45%; max-width: 500px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  opacity: 0;
+  animation: fadeIn 1s 0.8s ease forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+.food-card {
+  border-radius: 8px; overflow: hidden;
+  position: relative;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(232,117,10,0.2);
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px;
+}
+.food-card:nth-child(1) { background: linear-gradient(135deg,rgba(232,117,10,0.15),rgba(122,28,28,0.2)); }
+.food-card:nth-child(2) { background: linear-gradient(135deg,rgba(122,28,28,0.2),rgba(200,134,10,0.15)); margin-top: 30px; }
+.food-card:nth-child(3) { background: linear-gradient(135deg,rgba(200,134,10,0.15),rgba(232,117,10,0.1)); margin-top: -30px; }
+.food-card:nth-child(4) { background: linear-gradient(135deg,rgba(232,117,10,0.1),rgba(122,28,28,0.15)); }
+.food-emoji { font-size: 2.5rem; }
+.food-label { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 600px;
+  animation: slideInLeft 1s ease forwards;
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(232,117,10,0.15);
+  border: 1px solid rgba(232,117,10,0.3);
+  padding: 7px 16px; border-radius: 100px;
+  font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--saffron-light); margin-bottom: 24px;
+}
+.hero-eyebrow::before { content: '✦'; font-size: 0.5rem; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 900; line-height: 1.05;
+  color: var(--warm-white); margin-bottom: 12px;
+}
+.hero-title .accent { color: var(--saffron); font-style: italic; }
+.hero-title .line2 { display: block; font-weight: 400; font-size: 0.7em; color: rgba(253,246,236,0.7); font-style: italic; }
+.hero-tagline {
+  font-size: 1rem; color: rgba(253,246,236,0.6);
+  line-height: 1.7; font-weight: 300; margin-bottom: 14px;
+}
+.hero-owner {
+  font-size: 0.75rem; color: var(--saffron-light);
+  letter-spacing: 1px; margin-bottom: 40px;
+  padding: 10px 0; border-top: 1px solid rgba(232,117,10,0.2);
+  border-bottom: 1px solid rgba(232,117,10,0.2);
+}
+.hero-owner strong { color: white; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 50px; }
+.btn-saffron {
+  padding: 16px 36px;
+  background: var(--saffron);
+  color: white; border-radius: 2px;
+  font-size: 0.78rem; letter-spacing: 1.5px; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 6px 25px rgba(232,117,10,0.4);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-saffron:hover { background: var(--saffron-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,117,10,0.5); }
+.btn-ghost {
+  padding: 16px 36px;
+  border: 1px solid rgba(253,246,236,0.25);
+  color: rgba(253,246,236,0.8); border-radius: 2px;
+  font-size: 0.78rem; letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+.hero-trust {
+  display: flex; gap: 30px; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; color: rgba(253,246,236,0.5);
+}
+.trust-item .t-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--saffron);
+  line-height: 1;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(253,246,236,0.3); font-size: 0.6rem; letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+.hero-scroll-hint::after {
+  content: ''; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(232,117,10,0.5), transparent);
+}
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--saffron);
+  padding: 14px 0; overflow: hidden;
+}
+.ticker-track {
+  display: flex; gap: 0;
+  animation: ticker 25s linear infinite;
+  width: max-content;
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-item {
+  white-space: nowrap; padding: 0 30px;
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: white; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+}
+.ticker-item::after { content: '✦'; opacity: 0.6; }
+
+/* ── SECTION BASE ── */
+section { padding: 100px 5%; }
+.section-tag {
+  font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--saffron); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--saffron); flex-shrink: 0; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; color: var(--dark); line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--saffron); }
+.section-header { margin-bottom: 60px; }
+
+/* ── SERVICES ── */
+#services { background: var(--cream); }
+.services-intro { max-width: 480px; }
+.services-intro p { font-size: 0.88rem; color: var(--muted); line-height: 1.9; margin-top: 18px; font-weight: 300; }
+.services-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; }
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.srv-card {
+  background: white;
+  border-radius: 4px;
+  padding: 28px 24px;
+  border: 1px solid var(--light-border);
+  transition: all 0.35s ease;
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.srv-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--saffron), var(--maroon));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.srv-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(232,117,10,0.12); border-color: transparent; }
+.srv-card:hover::before { transform: scaleX(1); }
+.srv-card-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+.srv-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--dark);
+  margin-bottom: 8px;
+}
+.srv-card-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+.srv-card-num {
+  position: absolute; top: 16px; right: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; color: rgba(232,117,10,0.06);
+}
+
+/* ── GALLERY / SHOWCASE ── */
+#showcase { background: var(--dark); padding: 100px 0; }
+.showcase-header { padding: 0 5%; margin-bottom: 50px; }
+.showcase-header .section-tag { color: var(--saffron-light); }
+.showcase-header .section-title { color: var(--warm-white); }
+.showcase-header .section-title em { color: var(--saffron); }
+
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 220px 220px 220px;
+  gap: 6px;
+  padding: 0 5%;
+}
+.gal-item {
+  overflow: hidden; position: relative; border-radius: 4px;
+  cursor: pointer;
+}
+.gal-item:nth-child(1) { grid-column: 1/5; grid-row: 1/3; }
+.gal-item:nth-child(2) { grid-column: 5/8; grid-row: 1/2; }
+.gal-item:nth-child(3) { grid-column: 8/13; grid-row: 1/2; }
+.gal-item:nth-child(4) { grid-column: 5/9; grid-row: 2/4; }
+.gal-item:nth-child(5) { grid-column: 9/13; grid-row: 2/3; }
+.gal-item:nth-child(6) { grid-column: 1/5; grid-row: 3/4; }
+.gal-item:nth-child(7) { grid-column: 9/13; grid-row: 3/4; }
+.gal-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  transition: transform 0.6s ease;
+  position: relative;
+}
+.gal-item:nth-child(1) .gal-bg { background: linear-gradient(135deg,#2d1a08,#4a2510); font-size: 5rem; }
+.gal-item:nth-child(2) .gal-bg { background: linear-gradient(135deg,#1a1205,#2d2010); }
+.gal-item:nth-child(3) .gal-bg { background: linear-gradient(135deg,#1a0808,#2d1010); }
+.gal-item:nth-child(4) .gal-bg { background: linear-gradient(135deg,#0d1a10,#152a18); }
+.gal-item:nth-child(5) .gal-bg { background: linear-gradient(135deg,#1a1208,#2d2010); }
+.gal-item:nth-child(6) .gal-bg { background: linear-gradient(135deg,#1a0d05,#2d1a0a); }
+.gal-item:nth-child(7) .gal-bg { background: linear-gradient(135deg,#0d1015,#151a25); }
+.gal-item:hover .gal-bg { transform: scale(1.07); }
+.gal-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,15,5,0.85) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.gal-item:hover .gal-overlay { opacity: 1; }
+.gal-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: white;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.gal-sub { font-size: 0.6rem; letter-spacing: 2px; color: var(--saffron-light); text-transform: uppercase; font-family: 'DM Sans', sans-serif; }
+/* Real image backgrounds using CSS for showcase */
+.gal-item:nth-child(1) .gal-bg::after {
+  content: '🍛'; font-size: 4rem;
+}
+.gal-item:nth-child(2) .gal-bg::after { content: '🥘'; font-size: 2.5rem; }
+.gal-item:nth-child(3) .gal-bg::after { content: '🎊'; font-size: 2.5rem; }
+.gal-item:nth-child(4) .gal-bg::after { content: '🍽️'; font-size: 3.5rem; }
+.gal-item:nth-child(5) .gal-bg::after { content: '🪷'; font-size: 2.5rem; }
+.gal-item:nth-child(6) .gal-bg::after { content: '🍢'; font-size: 2.5rem; }
+.gal-item:nth-child(7) .gal-bg::after { content: '🥂'; font-size: 2.5rem; }
+
+/* ── ABOUT ── */
+#about { background: var(--warm-white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual { position: relative; }
+.about-img-stack { position: relative; height: 520px; }
+.about-card-main {
+  position: absolute; left: 0; top: 0;
+  width: 80%; height: 380px;
+  background: linear-gradient(135deg, #2d1a08 0%, #4a2a12 100%);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+  overflow: hidden;
+}
+.about-card-main::before {
+  content: '🍽️'; font-size: 8rem; opacity: 0.15;
+  position: absolute;
+}
+.about-card-main-text {
+  position: relative; z-index: 1; text-align: center;
+}
+.about-card-main-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; color: var(--saffron); font-weight: 900; line-height: 1;
+}
+.about-card-main-text p { font-size: 0.7rem; letter-spacing: 3px; color: rgba(253,246,236,0.5); text-transform: uppercase; }
+.about-card-secondary {
+  position: absolute; bottom: 0; right: 0;
+  width: 65%; height: 260px;
+  background: linear-gradient(135deg, #7a1c1c 0%, #a02929 100%);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px;
+  border: 4px solid var(--warm-white);
+}
+.about-card-secondary::before { content: '👨‍🍳'; font-size: 5rem; opacity: 0.25; position: absolute; }
+.about-card-secondary-text { position: relative; z-index: 1; text-align: center; padding: 20px; }
+.about-card-secondary-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; color: white; margin-bottom: 6px;
+}
+.about-card-secondary-text p { font-size: 0.72rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.about-badge-float {
+  position: absolute; top: 30px; right: 10px;
+  width: 90px; height: 90px;
+  background: var(--saffron);
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 8px 25px rgba(232,117,10,0.4);
+  animation: spin-badge 8s linear infinite;
+}
+@keyframes spin-badge {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+.about-badge-float-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 900; color: white; line-height: 1;
+}
+.about-badge-float-txt { font-size: 0.45rem; letter-spacing: 1px; color: rgba(255,255,255,0.85); text-align: center; text-transform: uppercase; padding: 0 8px; }
+.about-content {}
+.about-body { font-size: 0.88rem; color: var(--muted); line-height: 1.9; margin: 22px 0 36px; font-weight: 300; }
+.about-owner-quote {
+  background: var(--cream);
+  border-left: 3px solid var(--saffron);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  border-radius: 0 4px 4px 0;
+}
+.about-owner-quote p { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--dark); font-style: italic; line-height: 1.7; }
+.about-owner-quote cite { font-size: 0.7rem; color: var(--saffron); letter-spacing: 2px; text-transform: uppercase; font-style: normal; display: block; margin-top: 10px; font-family: 'DM Sans', sans-serif; }
+.about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pillar {
+  padding: 18px 20px;
+  background: white;
+  border: 1px solid var(--light-border);
+  border-radius: 4px;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: all 0.3s;
+}
+.pillar:hover { border-color: var(--saffron); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,117,10,0.08); }
+.pillar-icon { font-size: 1.3rem; flex-shrink: 0; }
+.pillar-text { font-size: 0.78rem; color: var(--text); line-height: 1.6; font-weight: 400; }
+.pillar-text strong { display: block; font-size: 0.82rem; color: var(--dark); margin-bottom: 2px; }
+
+/* ── OCCASIONS ── */
+#occasions { background: var(--cream); }
+.occasions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.occ-card {
+  text-align: center; padding: 36px 20px 30px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid var(--light-border);
+  transition: all 0.35s ease;
+  position: relative; overflow: hidden;
+}
+.occ-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--saffron), var(--maroon));
+  opacity: 0; transition: opacity 0.35s;
+}
+.occ-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(232,117,10,0.15); }
+.occ-card:hover::after { opacity: 1; }
+.occ-card:hover .occ-icon,
+.occ-card:hover .occ-title,
+.occ-card:hover .occ-desc { position: relative; z-index: 1; color: white !important; }
+.occ-icon { font-size: 2.8rem; display: block; margin-bottom: 16px; }
+.occ-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--dark);
+  margin-bottom: 8px; transition: color 0.35s;
+}
+.occ-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.6; font-weight: 300; transition: color 0.35s; }
+
+/* ── SPECIALTIES ── */
+#specialties { background: var(--dark2); }
+.spec-header .section-tag { color: var(--saffron-light); }
+.spec-header .section-title { color: var(--warm-white); }
+.spec-header .section-title em { color: var(--saffron); }
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.spec-item {
+  padding: 36px 30px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(232,117,10,0.08);
+  text-align: center;
+  transition: all 0.3s;
+  cursor: default;
+}
+.spec-item:hover { background: rgba(232,117,10,0.08); border-color: rgba(232,117,10,0.25); }
+.spec-emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+.spec-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 500; color: var(--warm-white);
+  margin-bottom: 8px;
+}
+.spec-origin { font-size: 0.65rem; letter-spacing: 2px; color: var(--saffron); text-transform: uppercase; }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--warm-white); }
+.reviews-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 50px; }
+.google-rating {
+  display: flex; align-items: center; gap: 20px;
+  background: white; padding: 20px 28px;
+  border: 1px solid var(--light-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+.g-logo { font-size: 2.2rem; font-weight: 900; color: var(--saffron); font-family: 'Playfair Display', serif; }
+.g-score { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--dark); line-height: 1; }
+.g-detail { display: flex; flex-direction: column; gap: 4px; }
+.g-stars { color: var(--saffron); font-size: 1.1rem; letter-spacing: 2px; }
+.g-count { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rev-card {
+  background: white;
+  border: 1px solid var(--light-border);
+  border-radius: 6px; padding: 28px 24px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.rev-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(232,117,10,0.1); border-color: rgba(232,117,10,0.25); }
+.rev-quote-mark {
+  position: absolute; top: 14px; right: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; color: var(--saffron); opacity: 0.07; line-height: 1;
+}
+.rev-stars { color: var(--saffron); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+.rev-text { font-size: 0.83rem; color: var(--muted); line-height: 1.8; font-style: italic; font-weight: 300; margin-bottom: 22px; }
+.rev-author { display: flex; align-items: center; gap: 12px; }
+.rev-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--maroon));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.rev-name { font-size: 0.85rem; font-weight: 500; color: var(--dark); }
+.rev-meta { font-size: 0.65rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+.rev-badge {
+  display: inline-block; padding: 3px 8px;
+  background: rgba(232,117,10,0.08);
+  border: 1px solid rgba(232,117,10,0.2);
+  font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: var(--saffron);
+  border-radius: 100px; margin-top: 3px;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--dark);
+  padding: 100px 5%;
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-left .section-tag { color: var(--saffron-light); }
+.contact-left .section-title { color: var(--warm-white); }
+.contact-left .section-title em { color: var(--saffron); }
+.contact-info-items { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.ci-item {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ci-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border: 1px solid rgba(232,117,10,0.3);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--saffron);
+}
+.ci-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 6px; }
+.ci-val { font-size: 0.88rem; color: rgba(253,246,236,0.8); line-height: 1.65; font-weight: 300; }
+.ci-val a { color: rgba(253,246,236,0.8); text-decoration: none; transition: color 0.3s; }
+.ci-val a:hover { color: var(--saffron); }
+.hours-list { display: flex; flex-direction: column; gap: 4px; }
+.hour-row { display: flex; gap: 12px; font-size: 0.78rem; color: rgba(253,246,236,0.5); }
+.hour-row .h-day { min-width: 80px; }
+.hour-row .h-time { color: rgba(253,246,236,0.8); }
+.contact-form {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(232,117,10,0.12);
+  border-radius: 8px;
+  padding: 40px 36px;
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: var(--warm-white);
+  margin-bottom: 6px; font-weight: 500;
+}
+.form-sub { font-size: 0.78rem; color: rgba(253,246,236,0.4); margin-bottom: 30px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(253,246,236,0.4); margin-bottom: 8px; }
+.fg input, .fg textarea, .fg select {
+  width: 100%; padding: 13px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(253,246,236,0.9);
+  font-family: 'DM Sans', sans-serif; font-size: 0.83rem;
+  border-radius: 2px; outline: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color: var(--saffron);
+  background: rgba(232,117,10,0.04);
+}
+.fg textarea { height: 110px; resize: vertical; }
+.fg select { appearance: none; cursor: pointer; }
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg-row .fg { margin-bottom: 0; }
+.form-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.btn-submit {
+  width: 100%; padding: 15px;
+  background: var(--saffron); color: white;
+  border: none; border-radius: 2px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(232,117,10,0.3);
+}
+.btn-submit:hover { background: var(--saffron-light); box-shadow: 0 6px 25px rgba(232,117,10,0.45); }
+.btn-wa {
+  width: 100%; padding: 13px;
+  background: transparent;
+  border: 1px solid #25D366;
+  color: #25D366;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.3s;
+}
+.btn-wa:hover { background: #25D366; color: white; }
+
+/* ── MAP ── */
+.map-section {
+  height: 280px; position: relative; overflow: hidden;
+  background: #0d1a0d;
+}
+.map-grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(232,117,10,0.06) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(232,117,10,0.06) 40px);
+}
+.map-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.map-pin-anim { font-size: 2.5rem; animation: pin-drop 2s ease-in-out infinite; }
+@keyframes pin-drop {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.map-address-box { text-align: center; }
+.map-address-box h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: white; }
+.map-address-box p { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; margin-top: 4px; }
+.map-btn {
+  padding: 10px 24px; border: 1px solid var(--saffron);
+  color: var(--saffron); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s; border-radius: 2px;
+}
+.map-btn:hover { background: var(--saffron); color: white; }
+
+/* ── FOOTER ── */
+footer {
+  background: #110a02;
+  padding: 70px 5% 30px;
+  border-top: 1px solid rgba(232,117,10,0.1);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 28px; }
+.f-logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--saffron); margin-bottom: 14px; }
+.f-logo span { color: white; }
+.f-desc { font-size: 0.78rem; color: rgba(255,255,255,0.35); line-height: 1.8; font-weight: 300; max-width: 250px; }
+.f-col-title { font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--saffron); margin-bottom: 18px; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.f-links a { font-size: 0.78rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.3s; font-weight: 300; }
+.f-links a:hover { color: var(--saffron); }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.68rem; color: rgba(255,255,255,0.2); }
+.footer-bottom a { color: rgba(255,255,255,0.2); text-decoration: none; }
+
+/* ── FLOATING WA ── */
+.wa-fab {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  animation: wa-glow 2.5s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+.wa-fab:hover { transform: scale(1.12); }
+@keyframes wa-glow {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1); }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.up { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.up { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.up { opacity: 1; transform: translateX(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .services-layout { grid-template-columns: 1fr; }
+  .services-intro { max-width: 100%; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-img-stack { height: 300px; }
+  .about-card-main { height: 250px; }
+  .about-card-secondary { height: 180px; }
+  .occasions-grid { grid-template-columns: repeat(2, 1fr); }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero-food-cards { display: none; }
+  .hero-title { font-size: 2.6rem; }
+  .gallery-masonry { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gal-item { grid-column: auto !important; grid-row: auto !important; height: 180px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .occasions-grid { grid-template-columns: 1fr 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .fg-row { grid-template-columns: 1fr; }
+  section { padding: 70px 5%; }
+}
+@media (max-width: 480px) {
+  .occasions-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-logo">Anjali Caterer</div>
+  <div class="preloader-line"></div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919830203894?text=Hello%20Anjali%20Caterer%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services." class="wa-fab" target="_blank" title="WhatsApp Us">💬</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-emblem">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" stroke="#e8750a" stroke-width="1.2" stroke-dasharray="4 2"/>
+        <circle cx="50" cy="50" r="40" fill="#e8750a" fill-opacity="0.12"/>
+        <circle cx="50" cy="50" r="40" stroke="#e8750a" stroke-width="1"/>
+        <path d="M50 18 C54 28 62 32 50 38 C38 32 46 28 50 18Z" fill="#e8750a" opacity="0.75"/>
+        <path d="M50 82 C54 72 62 68 50 62 C38 68 46 72 50 82Z" fill="#e8750a" opacity="0.75"/>
+        <path d="M18 50 C28 46 32 38 38 50 C32 62 28 54 18 50Z" fill="#e8750a" opacity="0.75"/>
+        <path d="M82 50 C72 46 68 38 62 50 C68 62 72 54 82 50Z" fill="#e8750a" opacity="0.75"/>
+        <path d="M28 28 C34 36 34 42 40 40 C42 34 36 34 28 28Z" fill="#e8750a" opacity="0.45"/>
+        <path d="M72 28 C66 36 66 42 60 40 C58 34 64 34 72 28Z" fill="#e8750a" opacity="0.45"/>
+        <path d="M28 72 C34 64 34 58 40 60 C42 66 36 66 28 72Z" fill="#e8750a" opacity="0.45"/>
+        <path d="M72 72 C66 64 66 58 60 60 C58 66 64 66 72 72Z" fill="#e8750a" opacity="0.45"/>
+        <ellipse cx="50" cy="54" rx="14" ry="3.5" fill="#e8750a" opacity="0.6"/>
+        <path d="M36 54 Q36 42 50 42 Q64 42 64 54" fill="#e8750a" opacity="0.9"/>
+        <ellipse cx="50" cy="41.5" rx="4" ry="2" fill="#c8860a"/>
+        <circle cx="50" cy="50" r="2.5" fill="#ffffff" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text-wrap">
+      <div class="nav-logo-main"><span class="ac">Anjali</span> Caterer</div>
+      <div class="nav-logo-rule"><div class="nav-logo-rule-dot"></div></div>
+      <div class="nav-logo-sub">Baguiati &nbsp;&middot;&nbsp; Kolkata</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#showcase">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#occasions">Occasions</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919830203894" class="nav-cta" target="_blank">Get a Quote</a>
+  <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <!-- Decorative mandala SVG -->
+  <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="white" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="150" stroke="white" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="110" stroke="white" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="70" stroke="white" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="30" stroke="white" stroke-width="0.5"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="white" stroke-width="0.4"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="white" stroke-width="0.4"/>
+    <line x1="66" y1="66" x2="334" y2="334" stroke="white" stroke-width="0.4"/>
+    <line x1="334" y1="66" x2="66" y2="334" stroke="white" stroke-width="0.4"/>
+    <line x1="120" y1="10" x2="280" y2="390" stroke="white" stroke-width="0.3"/>
+    <line x1="10" y1="120" x2="390" y2="280" stroke="white" stroke-width="0.3"/>
+    <line x1="280" y1="10" x2="120" y2="390" stroke="white" stroke-width="0.3"/>
+    <line x1="390" y1="120" x2="10" y2="280" stroke="white" stroke-width="0.3"/>
+    <polygon points="200,50 230,185 390,200 230,215 200,350 170,215 10,200 170,185" stroke="white" stroke-width="0.5" fill="none"/>
+  </svg>
+  <div class="hero-food-cards">
+    <div class="food-card"><span class="food-emoji">🍛</span><span class="food-label">Biryani</span></div>
+    <div class="food-card"><span class="food-emoji">🥘</span><span class="food-label">Curries</span></div>
+    <div class="food-card"><span class="food-emoji">🍢</span><span class="food-label">Starters</span></div>
+    <div class="food-card"><span class="food-emoji">🎂</span><span class="food-label">Desserts</span></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Catering · 20+ Years of Excellence</div>
+    <h1 class="hero-title">
+      Every Feast,<br>
+      <span class="accent">Crafted</span> with<br>
+      <span class="line2">Love & Tradition</span>
+    </h1>
+    <p class="hero-tagline">From intimate family gatherings to grand wedding banquets — Anjali Caterer brings authentic Bengali flavours and professional service to every occasion.</p>
+    <div class="hero-owner">
+      Operated by <strong>Naba Kumar Poddar</strong> · Serving Kolkata for over <strong>2 decades</strong>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/919830203894?text=Hello%2C%20I%20want%20a%20catering%20quote." class="btn-saffron" target="_blank">💬 Get Free Quote</a>
+      <a href="#showcase" class="btn-ghost">View Our Work →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div><div class="t-num">20+</div><div style="font-size:0.65rem;color:rgba(253,246,236,0.4);letter-spacing:1px;">Years</div></div>
+      </div>
+      <div class="trust-item">
+        <div><div class="t-num">5★</div><div style="font-size:0.65rem;color:rgba(253,246,236,0.4);letter-spacing:1px;">Google</div></div>
+      </div>
+      <div class="trust-item">
+        <div><div class="t-num">500+</div><div style="font-size:0.65rem;color:rgba(253,246,236,0.4);letter-spacing:1px;">Events</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Wedding Catering</span>
+    <span class="ticker-item">Rice Ceremony</span>
+    <span class="ticker-item">Birthday Parties</span>
+    <span class="ticker-item">Corporate Events</span>
+    <span class="ticker-item">Annaprasan</span>
+    <span class="ticker-item">Puja Bhoj</span>
+    <span class="ticker-item">Thread Ceremony</span>
+    <span class="ticker-item">Anniversary Banquets</span>
+    <span class="ticker-item">Wedding Catering</span>
+    <span class="ticker-item">Rice Ceremony</span>
+    <span class="ticker-item">Birthday Parties</span>
+    <span class="ticker-item">Corporate Events</span>
+    <span class="ticker-item">Annaprasan</span>
+    <span class="ticker-item">Puja Bhoj</span>
+    <span class="ticker-item">Thread Ceremony</span>
+    <span class="ticker-item">Anniversary Banquets</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-layout">
+    <div class="services-intro reveal">
+      <p class="section-tag">What We Do</p>
+      <h2 class="section-title">Full-Service <em>Catering</em> Solutions</h2>
+      <p>From menu planning to setup, service and cleanup — we handle everything so you can enjoy your special day completely stress-free. Every dish is freshly prepared with finest ingredients.</p>
+      <br>
+      <a href="https://wa.me/919830203894" class="btn-saffron" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;">Plan Your Event →</a>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card reveal delay-1">
+        <span class="srv-card-icon">🍽️</span>
+        <div class="srv-card-num">01</div>
+        <h3 class="srv-card-title">Full Buffet Setup</h3>
+        <p class="srv-card-desc">Professional buffet with live counters, decorated stalls, serving staff and complete tableware.</p>
+      </div>
+      <div class="srv-card reveal delay-2">
+        <span class="srv-card-icon">🍛</span>
+        <div class="srv-card-num">02</div>
+        <h3 class="srv-card-title">Bengali Cuisine</h3>
+        <p class="srv-card-desc">Authentic Daal Chingri, Biryani, Mutton Kosha, Luchi-Torkari and full traditional Bengali thali.</p>
+      </div>
+      <div class="srv-card reveal delay-3">
+        <span class="srv-card-icon">🥗</span>
+        <div class="srv-card-num">03</div>
+        <h3 class="srv-card-title">Starter & Snack Counters</h3>
+        <p class="srv-card-desc">Fish Fry, Kebabs, Chaat stations, Puchka counters and customized live starter setups.</p>
+      </div>
+      <div class="srv-card reveal delay-4">
+        <span class="srv-card-icon">👨‍🍳</span>
+        <div class="srv-card-num">04</div>
+        <h3 class="srv-card-title">Professional Staff</h3>
+        <p class="srv-card-desc">Uniformed service staff, experienced chefs, event coordinators and dedicated supervisors.</p>
+      </div>
+      <div class="srv-card reveal delay-2">
+        <span class="srv-card-icon">🎪</span>
+        <div class="srv-card-num">05</div>
+        <h3 class="srv-card-title">Venue Setup & Décor</h3>
+        <p class="srv-card-desc">Elegant table draping, centrepieces, lighting coordination and full venue dressing.</p>
+      </div>
+      <div class="srv-card reveal delay-3">
+        <span class="srv-card-icon">🎂</span>
+        <div class="srv-card-num">06</div>
+        <h3 class="srv-card-title">Dessert & Sweet Counters</h3>
+        <p class="srv-card-desc">Bengali mishti, ice cream stations, custom cakes, fruit chaat and premium dessert spreads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / SHOWCASE -->
+<section id="showcase">
+  <div class="showcase-header reveal">
+    <p class="section-tag">Our Work</p>
+    <h2 class="section-title" style="color:var(--warm-white);">Events We've <em>Made Memorable</em></h2>
+  </div>
+  <div class="gallery-masonry">
+    <div class="gal-item reveal">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Signature Dish</span>Daal Chingri</div></div>
+    </div>
+    <div class="gal-item reveal delay-1">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Live Counter</span>Starter Station</div></div>
+    </div>
+    <div class="gal-item reveal delay-2">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Grand Event</span>Wedding Banquet</div></div>
+    </div>
+    <div class="gal-item reveal delay-1">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Full Setup</span>Buffet Spread</div></div>
+    </div>
+    <div class="gal-item reveal delay-3">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Décor</span>Table Setting</div></div>
+    </div>
+    <div class="gal-item reveal delay-2">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Appetiser</span>Chaat Station</div></div>
+    </div>
+    <div class="gal-item reveal delay-4">
+      <div class="gal-bg"></div>
+      <div class="gal-overlay"><div class="gal-label"><span class="gal-sub">Celebration</span>Cocktail Setup</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-img-stack">
+        <div class="about-card-main">
+          <div class="about-card-main-text">
+            <h3>20+</h3>
+            <p>Years of Service</p>
+          </div>
+        </div>
+        <div class="about-card-secondary">
+          <div class="about-card-secondary-text">
+            <h4>Naba Kumar Poddar</h4>
+            <p>Founder & Head Chef with over two decades of mastery in Bengali & North Indian cuisine.</p>
+          </div>
+        </div>
+        <div class="about-badge-float">
+          <span class="about-badge-float-num">5★</span>
+          <span class="about-badge-float-txt">Google Rated</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal-right">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title">Feeding <em>Memories</em><br>Since Two Decades</h2>
+      <p class="about-body">Anjali Caterer was founded by Naba Kumar Poddar with a simple mission — to provide quality food and genuine service at affordable prices for every occasion. Starting from Baguiati, we've grown into one of Kolkata's most trusted catering services, having served hundreds of weddings, rice ceremonies, birthday parties and corporate events across West Bengal.</p>
+      <div class="about-owner-quote">
+        <p>"Anjali Caterer is a service establishment operated by Naba Kumar Poddar for more than the past 2 decades to provide quality food and service at affordable prices on various occasions."</p>
+        <cite>— Naba Kumar Poddar, Founder</cite>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <span class="pillar-icon">🌿</span>
+          <div class="pillar-text"><strong>Fresh Ingredients</strong>Daily sourced, no compromises on quality</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">💰</span>
+          <div class="pillar-text"><strong>Affordable Pricing</strong>Best value without compromising taste</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🤝</span>
+          <div class="pillar-text"><strong>Trusted Team</strong>Uniformed, trained & professional staff</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">📍</span>
+          <div class="pillar-text"><strong>Pan-Kolkata Reach</strong>Serving all areas across the city</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions">
+  <div class="section-header reveal" style="text-align:center;">
+    <p class="section-tag" style="justify-content:center;">We Cater For</p>
+    <h2 class="section-title">Every Celebration, <em>Covered</em></h2>
+  </div>
+  <div class="occasions-grid">
+    <div class="occ-card reveal delay-1">
+      <span class="occ-icon">💍</span>
+      <h3 class="occ-title">Weddings</h3>
+      <p class="occ-desc">Grand wedding catering with full buffet, live counters and white-glove service for your special day.</p>
+    </div>
+    <div class="occ-card reveal delay-2">
+      <span class="occ-icon">🍚</span>
+      <h3 class="occ-title">Rice Ceremony (Annaprasan)</h3>
+      <p class="occ-desc">Traditional Bengali Mukhe Bhat celebrations with authentic menus and warm hospitality.</p>
+    </div>
+    <div class="occ-card reveal delay-3">
+      <span class="occ-icon">🎂</span>
+      <h3 class="occ-title">Birthday Parties</h3>
+      <p class="occ-desc">Fun, delicious catering for milestone birthdays — from kids' parties to grand adult celebrations.</p>
+    </div>
+    <div class="occ-card reveal delay-4">
+      <span class="occ-icon">🏢</span>
+      <h3 class="occ-title">Corporate Events</h3>
+      <p class="occ-desc">Professional catering for office events, product launches, conferences and team gatherings.</p>
+    </div>
+    <div class="occ-card reveal delay-1">
+      <span class="occ-icon">🪔</span>
+      <h3 class="occ-title">Puja & Festivals</h3>
+      <p class="occ-desc">Bhoj arrangements for Durga Puja, Lakshmi Puja, Saraswati Puja and all festive occasions.</p>
+    </div>
+    <div class="occ-card reveal delay-2">
+      <span class="occ-icon">🎓</span>
+      <h3 class="occ-title">Thread & Naming Ceremony</h3>
+      <p class="occ-desc">Sacred family ceremonies catered with traditional flavours, love and impeccable attention.</p>
+    </div>
+    <div class="occ-card reveal delay-3">
+      <span class="occ-icon">💑</span>
+      <h3 class="occ-title">Anniversaries</h3>
+      <p class="occ-desc">Elegant anniversary banquets and intimate dinner settings crafted for special milestones.</p>
+    </div>
+    <div class="occ-card reveal delay-4">
+      <span class="occ-icon">🥳</span>
+      <h3 class="occ-title">House Warming</h3>
+      <p class="occ-desc">Griha Pravesh celebrations with warm, home-style cooking that makes guests feel right at home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section id="specialties">
+  <div class="section-header spec-header reveal" style="text-align:center;">
+    <p class="section-tag" style="justify-content:center;">Signature Menu</p>
+    <h2 class="section-title">Our <em>Signature</em> Dishes</h2>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-item reveal delay-1">
+      <span class="spec-emoji">🦐</span>
+      <div class="spec-name">Daal Chingri</div>
+      <div class="spec-origin">Bengali · Signature</div>
+    </div>
+    <div class="spec-item reveal delay-2">
+      <span class="spec-emoji">🍛</span>
+      <div class="spec-name">Mutton Biryani</div>
+      <div class="spec-origin">Kolkata Style</div>
+    </div>
+    <div class="spec-item reveal delay-3">
+      <span class="spec-emoji">🐟</span>
+      <div class="spec-name">Fish Fry</div>
+      <div class="spec-origin">Bengali · Starter</div>
+    </div>
+    <div class="spec-item reveal delay-1">
+      <span class="spec-emoji">🍢</span>
+      <div class="spec-name">Seekh Kebab</div>
+      <div class="spec-origin">Live Counter</div>
+    </div>
+    <div class="spec-item reveal delay-2">
+      <span class="spec-emoji">🍖</span>
+      <div class="spec-name">Mutton Kosha</div>
+      <div class="spec-origin">Bengali · Main</div>
+    </div>
+    <div class="spec-item reveal delay-3">
+      <span class="spec-emoji">🧁</span>
+      <div class="spec-name">Bengali Mishti</div>
+      <div class="spec-origin">Traditional Sweets</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-top reveal">
+    <div>
+      <p class="section-tag">Client Words</p>
+      <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="google-rating">
+      <span class="g-logo">G</span>
+      <span class="g-score">5.0</span>
+      <div class="g-detail">
+        <span class="g-stars">★★★★★</span>
+        <span class="g-count">Google Reviews · Baguiati</span>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card reveal delay-1">
+      <div class="rev-quote-mark">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">My daughter's wedding was on 5th Dec 2025 at the Royal Banquet, Larica Barasat. The catering was done by Anjali Caterer, Baguiati — managed exceptionally well. The food quality and service were outstanding. Highly recommended!</p>
+      <div class="rev-author">
+        <div class="rev-avatar">S</div>
+        <div>
+          <div class="rev-name">Shyamal Saha</div>
+          <div class="rev-meta">Local Guide · 76 Reviews</div>
+          <span class="rev-badge">2 months ago</span>
+        </div>
+      </div>
+    </div>
+    <div class="rev-card reveal delay-2">
+      <div class="rev-quote-mark">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">It is a nice experience with them. Anjali Caterer had taken the most important part of my daughter's rice ceremony which was on 14th — everything was perfect. The food was delicious and the team was very professional throughout.</p>
+      <div class="rev-author">
+        <div class="rev-avatar">S</div>
+        <div>
+          <div class="rev-name">Soumyajit Saha</div>
+          <div class="rev-meta">3 Reviews on Google</div>
+          <span class="rev-badge">2 months ago</span>
+        </div>
+      </div>
+    </div>
+    <div class="rev-card reveal delay-3">
+      <div class="rev-quote-mark">"</div>
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">Good team, very accommodating and good food! They served at our corporate event and made everything seamless. The buffet presentation was fantastic and guests kept complimenting the variety of dishes on offer.</p>
+      <div class="rev-author">
+        <div class="rev-avatar">R</div>
+        <div>
+          <div class="rev-name">Rajesh Mukherjee</div>
+          <div class="rev-meta">Google Review · Verified</div>
+          <span class="rev-badge">Verified Customer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal-left">
+      <p class="section-tag">Reach Us</p>
+      <h2 class="section-title">Let's Plan Your <em>Perfect</em> Event</h2>
+      <div class="contact-info-items">
+        <div class="ci-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Address</div>
+            <div class="ci-val">H/B2, Foyera Bhavan Mode<br>Baguihati Main Rd, Ganapati Vihar<br>Ashwini Nagar, Baguiati<br>Kolkata, West Bengal 700159</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone & WhatsApp</div>
+            <div class="ci-val"><a href="tel:+919830203894">098302 03894</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">Working Hours</div>
+            <div class="ci-val">
+              <div class="hours-list">
+                <div class="hour-row"><span class="h-day">Mon – Sat</span><span class="h-time">9:00 AM – 8:00 PM</span></div>
+                <div class="hour-row"><span class="h-day">Sunday</span><span class="h-time">9:00 AM – 6:00 PM</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">🏙️</div>
+          <div>
+            <div class="ci-label">Service Area</div>
+            <div class="ci-val">Baguiati · Kestopur · Barasat · Salt Lake<br>VIP Road · New Town · All of Kolkata</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form">
+        <h3 class="form-title">Request a Quote</h3>
+        <p class="form-sub">Fill the form or WhatsApp us — we respond within 2 hours</p>
+        <div class="fg-row">
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+        <div class="fg">
+          <label>Occasion Type</label>
+          <select>
+            <option value="">Select occasion...</option>
+            <option>Wedding</option>
+            <option>Rice Ceremony (Annaprasan)</option>
+            <option>Birthday Party</option>
+            <option>Corporate Event</option>
+            <option>Puja / Festival</option>
+            <option>Anniversary</option>
+            <option>House Warming</option>
+            <option>Thread Ceremony</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Event Date</label><input type="date"></div>
+          <div class="fg"><label>No. of Guests</label><input type="number" placeholder="e.g. 200"></div>
+        </div>
+        <div class="fg">
+          <label>Message / Requirements</label>
+          <textarea placeholder="Tell us about your event, menu preferences, venue..."></textarea>
+        </div>
+        <div class="form-btns">
+          <button class="btn-submit" onclick="alert('Thank you! Anjali Caterer will contact you within 2 hours. 🙏')">Send Enquiry</button>
+          <a href="https://wa.me/919830203894?text=Hello%20Anjali%20Caterer%2C%20I%20want%20to%20enquire%20about%20catering%20for%20my%20event." class="btn-wa" target="_blank">💬 WhatsApp Directly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-grid-overlay"></div>
+  <div class="map-center">
+    <div class="map-pin-anim">📍</div>
+    <div class="map-address-box">
+      <h4>Anjali Caterer — Baguiati, Kolkata</h4>
+      <p>H/B2, Foyera Bhavan Mode, Baguihati Main Rd, Kolkata – 700159</p>
+    </div>
+    <a href="https://maps.google.com/?q=H/B2,+Foyera+Bhavan+Mode,+Baguihati+Main+Rd,+Baguiati,+Kolkata,+West+Bengal+700159" target="_blank" class="map-btn">Open in Google Maps →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo" style="display:flex;align-items:center;gap:12px;">
+      <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" stroke="#e8750a" stroke-width="1.2" stroke-dasharray="4 2"/>
+        <circle cx="50" cy="50" r="40" fill="#e8750a" fill-opacity="0.15"/>
+        <circle cx="50" cy="50" r="40" stroke="#e8750a" stroke-width="1"/>
+        <path d="M50 18 C54 28 62 32 50 38 C38 32 46 28 50 18Z" fill="#e8750a" opacity="0.8"/>
+        <path d="M50 82 C54 72 62 68 50 62 C38 68 46 72 50 82Z" fill="#e8750a" opacity="0.8"/>
+        <path d="M18 50 C28 46 32 38 38 50 C32 62 28 54 18 50Z" fill="#e8750a" opacity="0.8"/>
+        <path d="M82 50 C72 46 68 38 62 50 C68 62 72 54 82 50Z" fill="#e8750a" opacity="0.8"/>
+        <ellipse cx="50" cy="54" rx="14" ry="3.5" fill="#e8750a" opacity="0.6"/>
+        <path d="M36 54 Q36 42 50 42 Q64 42 64 54" fill="#e8750a" opacity="0.9"/>
+        <ellipse cx="50" cy="41.5" rx="4" ry="2" fill="#c8860a"/>
+      </svg>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;line-height:1;"><span style="color:#e8750a;font-style:italic;">Anjali</span> <span style="color:white;">Caterer</span></div>
+        <div style="font-size:0.48rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.3);font-family:'DM Sans',sans-serif;margin-top:4px;">Baguiati &middot; Kolkata</div>
+      </div>
+    </div>
+      <p class="f-desc">Premium catering services operated by Naba Kumar Poddar for over 2 decades. Serving quality food at affordable prices across all of Kolkata.</p>
+    </div>
+    <div>
+      <p class="f-col-title">Services</p>
+      <ul class="f-links">
+        <li><a href="#services">Full Buffet Setup</a></li>
+        <li><a href="#services">Bengali Cuisine</a></li>
+        <li><a href="#services">Live Counters</a></li>
+        <li><a href="#services">Dessert Station</a></li>
+        <li><a href="#services">Staff & Décor</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Occasions</p>
+      <ul class="f-links">
+        <li><a href="#occasions">Weddings</a></li>
+        <li><a href="#occasions">Rice Ceremony</a></li>
+        <li><a href="#occasions">Birthday Parties</a></li>
+        <li><a href="#occasions">Corporate Events</a></li>
+        <li><a href="#occasions">Puja & Festivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Contact</p>
+      <ul class="f-links">
+        <li><a href="tel:+919830203894">098302 03894</a></li>
+        <li><a href="https://wa.me/919830203894" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#">Baguiati, Kolkata</a></li>
+        <li><a href="#">West Bengal 700159</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Anjali Caterer. All rights reserved. · Baguiati, Kolkata</span>
+    <span>Made with ❤️ in Kolkata</span>
+  </div>
+</footer>
+
+<script>
+  // PRELOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('hide'), 1800);
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER
+  function toggleNav() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    const isOpen = links.style.display === 'flex';
+    if (isOpen) {
+      links.style.display = '';
+      if (cta) cta.style.display = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(253,246,236,0.98);padding:28px 5%;gap:18px;border-bottom:1px solid rgba(232,117,10,0.2);z-index:999;backdrop-filter:blur(16px);';
+      if (cta) cta.style.display = 'none';
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const links = document.querySelector('.nav-links');
+      if (links && links.style.display === 'flex') toggleNav();
+    });
+  });
+
+  // SCROLL REVEAL
+  const allReveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('up');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  allReveals.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
